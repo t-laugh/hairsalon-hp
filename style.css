@@ -1,0 +1,553 @@
+@charset "UTF-8";
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    /* LINE Seed JP を最優先に指定 */
+    font-family: "LINE Seed JP", sans-serif;
+
+    color: #333;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------ヘッダー */
+
+.inner {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    /* 高さを指定すると、横幅は自動で比率通りに縮小 */
+    height: 100px;
+    width: auto;
+    display: block;
+
+}
+
+header .logo:hover {
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.sp-nav {
+    display: none;
+}
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+    background: white;
+    box-shadow: 0 6px 3px -3px rgba(0, 0, 0, 0.1);
+}
+
+header .inner {
+    max-width: none;
+    padding: 0 10px;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header ul {
+    display: flex;
+}
+
+header ul li {
+    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+
+    .header-nav {
+        display: none;
+    }
+
+    .page-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background-color: transparent;
+        z-index: 100;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 0 20px;
+        box-shadow: none;
+    }
+
+    .page-header .inner {
+        display: block;
+        padding: 0;
+    }
+
+    .page-header .logo {
+        display: none;
+    }
+
+    /* 3. ハンバーガーボタンの位置調整（右上固定） */
+    .hamburger-btn {
+        width: 30px;
+        height: 24px;
+        position: fixed;
+        top: 23px;
+        right: 20px;
+        cursor: pointer;
+        z-index: 999;
+        /* メニューの幕よりも手前に出す */
+    }
+
+    .hamburger-btn span {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background-color: #333;
+        transition: all 0.4s ease;
+        /* 滑らかに変形させる */
+    }
+
+    .hamburger-btn span:nth-child(1) {
+        top: 0;
+    }
+
+    .hamburger-btn span:nth-child(2) {
+        top: 11px;
+    }
+
+    .hamburger-btn span:nth-child(3) {
+        top: 22px;
+    }
+
+    /* 4. ★スマホ用メニュー画面の初期状態（画面の外に隠す） */
+    .sp-nav {
+        position: fixed;
+        top: -100vh;
+        /* 幕を画面の「上側」の見えない場所に配置 */
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(255, 255, 255, 0.95);
+        /* モードな白（少し透け感） */
+        z-index: 900;
+        transition: all 0.4s ease;
+        /* 上下スライドの動きを滑らかに */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* メニュー内の文字の並び */
+    .sp-nav ul {
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .sp-nav ul li {
+        padding: 20px 0;
+    }
+
+    .sp-nav ul li a {
+        font-size: 1.6rem;
+        letter-spacing: 0.2em;
+        color: #333;
+        display: block;
+    }
+
+
+    /* メニューを画面内にスライド出現させる命令 */
+    .page-header.is-active .sp-nav {
+        top: 0;
+        /* 位置を上端にぴったり合わせる */
+    }
+
+    /* 三本線を「✕」に変形させる命令 */
+    .page-header.is-active .hamburger-btn span:nth-child(1) {
+        top: 11px;
+        transform: rotate(45deg);
+        /* 1枚目の線を斜めに */
+        background-color: #333;
+    }
+
+    .page-header.is-active .hamburger-btn span:nth-child(2) {
+        opacity: 0;
+        /* 2枚目の真ん中の線は消す */
+    }
+
+    .page-header.is-active .hamburger-btn span:nth-child(3) {
+        top: 11px;
+        transform: rotate(-45deg);
+        /* 3枚目の線を逆斜めに */
+        background-color: #333;
+    }
+}
+
+/* --- メインビジュアル（KV） --- */
+#kv {
+    width: 100%;
+    overflow: hidden;
+}
+
+.swiper {
+    width: 100%;
+    background-color: #f9f9f9;
+}
+
+kv .swiper-slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#kv .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+
+/* --- ABOUT --- */
+
+#about {
+    padding: 100px 0;
+    background-color: #fff;
+}
+
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    letter-spacing: 0.2em;
+    font-weight: 400;
+    margin: 60px 0 60px;
+}
+
+
+.section-title::before,
+.section-title::after {
+    content: "";
+    height: 1px;
+    width: 60px;
+    background-color: #333;
+}
+
+
+.section-title::before {
+    margin-right: 20px;
+}
+
+.section-title::after {
+    margin-left: 20px;
+}
+
+
+.about-flex {
+    display: flex;
+    padding: 50px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+
+.about-text {
+    flex: 1;
+}
+
+.description {
+    line-height: 5;
+    letter-spacing: 0.1em;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 【重要】スマホの時は縦並びにする */
+@media (max-width: 768px) {
+    .section-title {
+        margin: 30px 0 20px;
+    }
+
+    .about-flex {
+        flex-direction: column;
+        /* 縦並びにする */
+        padding: 20px;
+        /* ついでに全体の余白も少し狭くすると綺麗です */
+    }
+
+    /* ★ここを追加！広すぎる行間を「2倍」くらいに落ち着かせます */
+    .description {
+        line-height: 2.2;
+        text-align: center;
+        /* 文字を中央寄せにすると一気にスマホっぽくなります */
+    }
+
+    .about-image {
+        margin-top: 30px;
+    }
+}
+
+/* --- STYLEセクション --- */
+#style {
+    padding: 100px 0;
+    background-color: lab(85.37% 2.7 9.28);
+}
+
+.grid-blk {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 15px;
+    /* 画像同士の隙間 */
+    grid-template-areas:
+        "area-a area-b area-c"
+        "area-a area-d area-e";
+}
+
+/* 各エリアの紐付け */
+.grid-a {
+    grid-area: area-a;
+}
+
+.grid-b {
+    grid-area: area-b;
+}
+
+.grid-c {
+    grid-area: area-c;
+}
+
+.grid-d {
+    grid-area: area-d;
+}
+
+.grid-e {
+    grid-area: area-e;
+}
+
+/* 画像を枠いっぱいに綺麗に収める */
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* View More の装飾 */
+.view-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.view-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.view-more a {
+    text-decoration: none;
+    color: #333;
+    font-size: 1.8rem;
+    letter-spacing: 0.2em;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.3s;
+}
+
+.view-more a:hover {
+    opacity: 0.6;
+}
+
+/* インスタのアイコンだけ少し大きくしたい場合 */
+.view-more i {
+    position: relative;
+    top: 2px;
+}
+
+@media (max-width: 768px) {
+    .grid-blk {
+        /* スマホでは2列にする例 */
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "area-a area-a"
+            /* Aだけ大きく横幅いっぱいに */
+            "area-b area-c"
+            "area-d area-e";
+    }
+
+    .grid-item {
+        height: 250px;
+        /* スマホでの高さ */
+    }
+}
+
+/* ----------menuセクション------------- */
+
+.menu-group {
+    margin-bottom: 60px;
+}
+
+.menu-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    position: relative;
+    display: block;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    line-height: 30px;
+    font-weight: 400;
+}
+
+.menu-item dt {
+    font-weight: 400;
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    letter-spacing: 0.1em;
+}
+
+/* STAFF全体のレイアウト */
+.staff-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 80px;
+    align-items: flex-start;
+}
+
+/* 2人目（偶数番目）のスタッフだけ左右を入れ替える */
+.staff-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* 写真のサイズ固定 */
+.staff-visual {
+    width: 350px;
+    /* お好みのサイズに調整してください */
+    flex-shrink: 0;
+}
+
+.staff-visual img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* テキスト部分の調整 */
+.staff-info {
+    flex: 1;
+}
+
+/* 2人目（右側に写真が来る時）のテキストを右寄せにしたい場合 */
+.staff-item:nth-child(even) .staff-info {
+    text-align: right;
+}
+
+/* 2人目の時のFavorite Style（dl）も右寄せにする調整 */
+.staff-item:nth-child(even) .specialty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+    .staff-item {
+        display: block;
+    }
+}
+
+/* ----------accessセクション------------- */
+
+.access-info {
+    margin-left: 10%;
+    line-height: 50px;
+}
+
+.en {
+    font-size: 1.5rem;
+}
+
+.home-access-address dd+dd {
+    font-size: 0.85em;
+    opacity: 0.7;
+
+}
+
+/* 画面上は見えないが、スクリーンリーダーやGoogleには伝わる設定 */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    /*古い*/
+    clip-path: inset(50%);
+    /*新しい*/
+    border: 0;
+}
+
+.access-map iframe {
+    display: block;
+    margin: 50px auto;
+    max-width: 1010px;
+    aspect-ratio: 21 / 9;
+    filter: grayscale(100%);
+    border: 1px solid #000;
+}
+
+@media screen and (max-width: 768px) {
+    .access-map iframe {
+        width: 100%;
+    }
+}
+
+/* ----------フッター------------- */
+footer {
+    width: 100%;
+    background: rgb(153, 140, 114);
+    padding: 60px;
+    margin-top: 100px;
+}
+
+footer ul {
+    display: flex;
+}
+
+footer li {
+    padding: 20px;
+    font-size: 10px;
+}
